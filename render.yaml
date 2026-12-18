@@ -2,8 +2,10 @@ services:
   - type: web
     name: market-alsaada
     runtime: python
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app
+    healthCheckPath: /health
     envVars:
       - key: SECRET_KEY
         generateValue: true
@@ -12,8 +14,4 @@ services:
       - key: ADMIN_PASSWORD
         sync: false
       - key: DATABASE_PATH
-        value: /var/data/shop.db
-    disk:
-      name: market-data
-      mountPath: /var/data
-      sizeGB: 1
+        value: /tmp/shop.db
